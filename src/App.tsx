@@ -79,11 +79,11 @@ const EXPERIENCES = [
 ];
 
 const PROJECTS = [
-  { name: 'Indonesia History', desc: 'Website sejarah interaktif yang menyajikan informasi sejarah Indonesia secara menarik dan edukatif.', icon: Globe },
-  { name: 'Photo Exchanger', desc: 'Platform pertukaran foto yang memungkinkan pengguna berbagi dan menukar karya fotografi.', icon: Camera },
-  { name: 'Encountera', desc: 'Platform pertemuan digital untuk menghubungkan orang-orang dengan minat dan tujuan serupa.', icon: MapPin },
-  { name: 'Diponegoro Laundry', desc: 'Website layanan laundry dengan sistem pemesanan online dan tracking pesanan.', icon: ShoppingBag },
-  { name: 'Aura Medistra Semarang', desc: 'Website kesehatan untuk klinik Aura Medistra Semarang dengan fitur informasi dan pendaftaran.', icon: Heart },
+  { name: 'Indonesia History', desc: 'Website sejarah interaktif yang menyajikan informasi sejarah Indonesia secara menarik dan edukatif.', icon: Globe, link: 'https://indonesiahistory.netlify.app/' },
+  { name: 'Photo Exchanger', desc: 'Platform pertukaran foto yang memungkinkan pengguna berbagi dan menukar karya fotografi.', icon: Camera, link: 'https://photoexchanger.netlify.app/' },
+  { name: 'Encountera', desc: 'Platform pertemuan digital untuk menghubungkan orang-orang dengan minat dan tujuan serupa.', icon: MapPin, link: 'https://encounteras.netlify.app/' },
+  { name: 'Diponegoro Laundry', desc: 'Website layanan laundry dengan sistem pemesanan online dan tracking pesanan.', icon: ShoppingBag, link: 'https://diponegorolaundry.com/' },
+  { name: 'Aura Medistra Semarang', desc: 'Website kesehatan untuk klinik Aura Medistra Semarang dengan fitur informasi dan pendaftaran.', icon: Heart, link: 'https://auramedistrasemarang.netlify.app/' },
 ];
 
 const ACTIVITIES = [
@@ -136,9 +136,8 @@ function Navbar({ activeSection }: { activeSection: string }) {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled ? 'bg-white/90 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)]' : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)]' : 'bg-transparent'
+        }`}
     >
       <div className="max-w-6xl mx-auto px-6 md:px-8">
         <div className="flex items-center justify-between h-16">
@@ -151,9 +150,8 @@ function Navbar({ activeSection }: { activeSection: string }) {
               <button
                 key={item}
                 onClick={() => scrollTo(item.toLowerCase())}
-                className={`nav-link text-sm font-heading font-medium transition-colors ${
-                  activeSection === item.toLowerCase() ? 'text-black' : 'text-mono-500 hover:text-black'
-                }`}
+                className={`nav-link text-sm font-heading font-medium transition-colors ${activeSection === item.toLowerCase() ? 'text-black' : 'text-mono-500 hover:text-black'
+                  }`}
               >
                 {item}
               </button>
@@ -337,15 +335,33 @@ function ProjectsSection() {
           {PROJECTS.map((project, i) => (
             <RevealSection key={i} delay={(i % 3) + 1}>
               <div className="project-card border border-mono-200 rounded-sm p-6 bg-white h-full flex flex-col">
+
                 <div className="w-10 h-10 flex items-center justify-center border border-mono-200 rounded-sm mb-5">
                   <project.icon size={18} className="text-mono-600" />
                 </div>
-                <h3 className="font-heading text-base font-medium mb-2">{project.name}</h3>
-                <p className="font-body text-sm text-mono-500 leading-relaxed flex-1 mb-5">{project.desc}</p>
-                <button className="inline-flex items-center gap-1.5 text-sm font-heading font-medium text-black hover:text-mono-600 transition-colors group/btn">
+
+                <h3 className="font-heading text-base font-medium mb-2">
+                  {project.name}
+                </h3>
+
+                <p className="font-body text-sm text-mono-500 leading-relaxed flex-1 mb-5">
+                  {project.desc}
+                </p>
+
+                {/* Tombol Visit */}
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-heading font-medium text-black hover:text-mono-600 transition-colors group/btn"
+                >
                   Visit
-                  <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                </button>
+                  <ArrowUpRight
+                    size={14}
+                    className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"
+                  />
+                </a>
+
               </div>
             </RevealSection>
           ))}
@@ -412,46 +428,60 @@ function GallerySection() {
 
 function ContactSection() {
   const contacts = [
-    { label: 'GitHub', icon: Github, href: '#' },
-    { label: 'YouTube', icon: Youtube, href: '#' },
-    { label: 'Discord', icon: MessageCircle, href: '#' },
-    { label: 'Email', icon: Mail, href: '#' },
+    { label: 'GitHub', icon: Github, href: 'https://github.com/dityaaaf' },
+    { label: 'YouTube', icon: Youtube, href: 'https://www.youtube.com/@Aditama7f' },
+    { label: 'Discord', icon: MessageCircle, href: 'https://discord.gg/6ruThFVdNt' },
+    { label: 'Email', icon: Mail, href: 'https://mailto:[adit@nusabs.sch.id]' },
   ];
 
   return (
     <section id="contact" className="py-24 md:py-32 px-6 bg-mono-50">
-      <div className="max-w-3xl mx-auto text-center">
-        <RevealSection>
-          <p className="font-heading text-sm tracking-[0.2em] uppercase text-mono-400 mb-4">Kontak</p>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">Hubungi Saya</h2>
-          <p className="font-body text-sm md:text-base text-mono-500 mb-12">
-            Jangan ragu untuk terhubung melalui platform di bawah ini.
-          </p>
-        </RevealSection>
+  <div className="max-w-3xl mx-auto text-center">
+    
+    <RevealSection>
+      <p className="font-heading text-sm tracking-[0.2em] uppercase text-mono-400 mb-4">
+        Kontak
+      </p>
 
-        <RevealSection delay={1}>
-          <div className="flex items-center justify-center gap-6 md:gap-8">
-            {contacts.map((c) => (
-              <a
-                key={c.label}
-                href={c.href}
-                className="group flex flex-col items-center gap-2"
-              >
-                <div className="w-12 h-12 flex items-center justify-center border border-mono-200 rounded-sm group-hover:bg-black group-hover:border-black transition-all duration-300">
-                  <c.icon
-                    size={18}
-                    className="text-mono-500 group-hover:text-white transition-colors duration-300"
-                  />
-                </div>
-                <span className="font-heading text-xs text-mono-400 group-hover:text-black transition-colors">
-                  {c.label}
-                </span>
-              </a>
-            ))}
-          </div>
-        </RevealSection>
+      <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
+        Hubungi Saya
+      </h2>
+
+      <p className="font-body text-sm md:text-base text-mono-500 mb-12">
+        Jangan ragu untuk terhubung melalui platform di bawah ini.
+      </p>
+    </RevealSection>
+
+    <RevealSection delay={1}>
+      <div className="flex items-center justify-center gap-6 md:gap-8">
+        
+        {contacts.map((c) => (
+          <a
+            key={c.label}
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center gap-2"
+          >
+            <div className="w-12 h-12 flex items-center justify-center border border-mono-200 rounded-sm group-hover:bg-black group-hover:border-black transition-all duration-300">
+              
+              <c.icon
+                size={18}
+                className="text-mono-500 group-hover:text-white transition-colors duration-300"
+              />
+
+            </div>
+
+            <span className="font-heading text-xs text-mono-400 group-hover:text-black transition-colors">
+              {c.label}
+            </span>
+          </a>
+        ))}
+
       </div>
-    </section>
+    </RevealSection>
+  </div>
+</section>
   );
 }
 
